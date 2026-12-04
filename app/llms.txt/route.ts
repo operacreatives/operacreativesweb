@@ -18,7 +18,7 @@ export function GET(): Response {
     "## Work",
     `- [Showreel](${SITE_URL}/#showreel): our showreel. Also on Vimeo: https://vimeo.com/${SHOWREEL_ID}`,
     `- [Selected work](${SITE_URL}/#work): ${WORK_NOTES.films}`,
-    `- [Full portfolio](${SITE_URL}/portfolio): every film and product shot, by category (commercials, anime, films, product films, Web3, product shots).`,
+    `- [Full portfolio](${SITE_URL}/portfolio): every film and product shot, by category (commercials, animation, films, product films, Web3, product shots).`,
     `- Product shots: ${WORK_NOTES.statics}`,
     `- FIFA World Cup Anime Series: ${WORK_NOTES.fifa}`,
     `- Web3 / Blockchain: ${WORK_NOTES.blockchain}`,

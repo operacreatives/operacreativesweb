@@ -16,7 +16,7 @@ window.OC = {
   cats: [
     { id: "all", label: "All" },
     { id: "commercials", label: "Commercials" },
-    { id: "anime", label: "Anime" },
+    { id: "anime", label: "Animation" },
     { id: "films", label: "Films" },
     { id: "product", label: "Product Films" },
     { id: "web3", label: "Web3" },

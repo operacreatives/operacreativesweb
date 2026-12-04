@@ -218,7 +218,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="hero__row">
         <div class="hl">
           <span>Every film we've made.</span>
-          <span id="hLine">Commercials, anime, films, product films and Web3.</span>
+          <span id="hLine">Commercials, animation, films, product films and Web3.</span>
           <span>Tap any frame to play.</span>
         </div>
         <div class="hero__stats" aria-label="Portfolio stats">
@@ -294,7 +294,7 @@ mb.onclick=()=>{const o=mnav.classList.toggle("open");mb.textContent=o?"Close":"
 // section copy (order = page order)
 const SECTIONS=[
   {c:"commercials",kicker:"Ads, spec spots & UGC",pre:"sharp",word:"commercials",x:"Sharp ads for TV, social and everything between, from spec spots to creator-style UGC."},
-  {c:"anime",kicker:"FIFA World Cup anime series",pre:"world cup",word:"anime",x:"An anime series released during the FIFA World Cup, generating over 150 million impressions across social media."},
+  {c:"anime",kicker:"FIFA World Cup animated series",pre:"world cup",word:"animation",x:"An anime series released during the FIFA World Cup, generating over 150 million impressions across social media."},
   {c:"films",kicker:"Brand films, concepts & music videos",pre:"brand",word:"films",x:"Brand films, trailers, music videos and concept pieces, built from the storyboard up."},
   {c:"product",kicker:"Product films",pre:"premium",word:"product",x:"Hero shots and motion that make products look the way they deserve to."},
   {c:"web3",kicker:"Web3 & crypto concept films",pre:"on-chain",word:"Web3",x:"Concept films exploring Web3 and crypto brands."},
@@ -342,7 +342,7 @@ SECTIONS.forEach((s,si)=>{
 const tabs=$("#tabs");
 const FILTERS=[{id:"all",label:"All",n:items.filter(OC.inAll).length},...SECTIONS.map(s=>({id:s.c,label:label(s.c),n:byCat(s.c).length}))];
 tabs.innerHTML=`<span class="mono lbl">Browse</span>`+FILTERS.map(f=>`<a href="${f.id==="all"?"/portfolio":"/portfolio?cat="+f.id}" data-f="${f.id}">${f.label}</a>`).join("");
-const WORD={all:"work",commercials:"commercials",anime:"anime",films:"films",product:"product",web3:"Web3","product-shots":"shots"};
+const WORD={all:"work",commercials:"commercials",anime:"animation",films:"films",product:"product",web3:"Web3","product-shots":"shots"};
 let cat="all";
 function setCat(id,{scroll=true,push=true}={}){
   id=OC.catId(id);
@@ -353,7 +353,7 @@ function setCat(id,{scroll=true,push=true}={}){
   $$(".tile.rv:not(.in)").forEach(t=>tileObs.observe(t));
   const w=$("#hWord"); w.textContent=WORD[id]; w.style.animation="none"; w.offsetHeight; w.style.animation="";
   const sec=SECTIONS.find(s=>s.c===id);
-  $("#hLine").textContent=sec?sec.x:"Commercials, anime, films, product films and Web3.";
+  $("#hLine").textContent=sec?sec.x:"Commercials, animation, films, product films and Web3.";
   document.title=(id==="all"?"Portfolio":label(id)+" Portfolio")+" | Opera Creatives";
   const on=tabs.querySelector(`[data-f="${id}"]`); on&&on.scrollIntoView({inline:"center",block:"nearest"});
   if(push){const u=new URL(location);id==="all"?u.searchParams.delete("cat"):u.searchParams.set("cat",id);u.hash="";history.pushState({cat:id},"",u)}
