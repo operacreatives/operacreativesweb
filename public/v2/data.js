@@ -45,9 +45,9 @@ window.OC = {
     { id: "1152867925", t: "Cadbury Gems", c: "commercials", d: 80, note: "Concept ad" },
     { id: "1152865784", t: "Samsung Galaxy S25 Ultra", c: "commercials", d: 67, note: "Concept ad", wide: true },
     { id: "1152930117", t: "Food Motion Infographic", c: "commercials", d: 49, note: "Motion", wide: true },
-    { id: "1197465090", t: "Souled Store", c: "commercials", d: 14, note: "Spec ad · 9:16", tall: true },
-    // Product
     { id: "1197791359", t: "Chanel N°5", c: "commercials", d: 15, note: "Product spec" },
+    // Product
+    { id: "1197465090", t: "Souled Store", c: "commercials", d: 14, note: "Spec ad · 9:16", tall: true },
     { id: "1197791360", t: "Lime Sparkling Lemonade", c: "films", d: 15, note: "Product spec" },
     { id: "1197791358", t: "Headphones", c: "films", d: 15, note: "Product spec" },
     { id: "1197791356", t: "Grand Seiko", c: "films", d: 15, note: "Product spec" },
