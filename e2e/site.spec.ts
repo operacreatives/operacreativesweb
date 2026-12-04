@@ -14,10 +14,10 @@ test.describe("previous homepage (/v1)", () => {
     await expect(links.first()).toHaveAttribute("target", "_blank");
   });
 
-  test("work tabs switch between films, static creatives and FIFA series", async ({ page }) => {
+  test("work tabs switch between films, product shots and FIFA series", async ({ page }) => {
     await page.goto("/v1", { waitUntil: "domcontentloaded" });
     await expect(page.locator(".tile")).toHaveCount(24);
-    await page.getByRole("tab", { name: /Static Creatives/ }).click();
+    await page.getByRole("tab", { name: /Product Shots/ }).click();
     await expect(page.locator(".tile")).toHaveCount(24);
     await page.getByRole("tab", { name: /FIFA World Cup Anime Series/ }).click();
     await expect(page.locator(".tile")).toHaveCount(12);
@@ -174,7 +174,7 @@ test.describe("work section on phones", () => {
   test("switching tabs starts collapsed again", async ({ page }) => {
     await page.goto("/v1");
     await page.getByRole("button", { name: /View all/ }).click();
-    await page.getByRole("tab", { name: /Static Creatives/ }).click();
+    await page.getByRole("tab", { name: /Product Shots/ }).click();
     await expect(page.locator("#work-panel .tile:visible")).toHaveCount(6);
   });
 });

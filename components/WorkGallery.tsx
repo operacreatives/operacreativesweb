@@ -31,7 +31,7 @@ export function WorkGallery({ films: filmList, fifa, blockchain, posters }: { fi
 
   const tabs: { key: TabKey; label: string; count: number }[] = [
     { key: "films", label: "Films", count: films.length },
-    { key: "statics", label: "Static Creatives", count: posters.length },
+    { key: "statics", label: "Product Shots", count: posters.length },
     { key: "fifa", label: "FIFA World Cup Anime Series", count: fifa.length },
     { key: "blockchain", label: "Web3 / Blockchain", count: blockchain.length },
   ];

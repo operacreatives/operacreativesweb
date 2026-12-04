@@ -1,6 +1,6 @@
 /* Opera Creatives: content shared by the homepage (/) and the portfolio (/portfolio).
    Edit titles, categories or links here; all pages update.
-   Films: Vimeo id (+ private hash where needed). Thumbnails are real Vimeo stills saved in public/v2/films/ (posters: public/assets/images/). */
+   Films: Vimeo id (+ private hash where needed). Thumbnails are real Vimeo stills saved in public/v2/films/ (product shots: public/assets/images/). */
 window.OC = {
   site: "https://www.operacreatives.com",
   cal: "https://cal.com/operacreatives/talk",
@@ -16,16 +16,16 @@ window.OC = {
   cats: [
     { id: "all", label: "All" },
     { id: "commercials", label: "Commercials" },
-    { id: "anime", label: "Anime" },
+    { id: "anime", label: "Animation" },
     { id: "films", label: "Films" },
-    { id: "product", label: "Product" },
     { id: "web3", label: "Web3" },
-    { id: "posters", label: "Posters" }
+    { id: "product-shots", label: "Product Shots" }
   ],
 
   films: [
     // Films & concepts
-    { id: "1252649560", t: "The Quiet Rockstar", c: "films", d: 96, note: "Animated short" },
+    { id: "1252676321", t: "Neem Karoli Baba ki Gaatha", c: "films", d: 90, note: "Series teaser" },
+    { id: "1252649560", t: "The Quiet Rockstar", c: "films", d: 96, note: "ElevenLabs competition winner" },
     { id: "1233647571", t: "Soft Hours", c: "films", d: 58, note: "Brand film" },
     { id: "1233803601", t: "Auto Bags", c: "films", d: 62, note: "Brand film", wide: true },
     { id: "1234104627", t: "Interior Walkthrough", c: "films", d: 45, note: "3D spot" },
@@ -48,10 +48,10 @@ window.OC = {
     { id: "1152930117", t: "Food Motion Infographic", c: "commercials", d: 49, note: "Motion", wide: true },
     { id: "1197465090", t: "Souled Store", c: "commercials", d: 14, note: "Spec ad · 9:16", tall: true },
     // Product
-    { id: "1197791359", t: "Chanel N°5", c: "product", d: 15, note: "Product spec" },
-    { id: "1197791360", t: "Lime Sparkling Lemonade", c: "product", d: 15, note: "Product spec" },
-    { id: "1197791358", t: "Headphones", c: "product", d: 15, note: "Product spec" },
-    { id: "1197791356", t: "Grand Seiko", c: "product", d: 15, note: "Product spec" },
+    { id: "1197791359", t: "Chanel N°5", c: "films", d: 15, note: "Product spec" },
+    { id: "1197791360", t: "Lime Sparkling Lemonade", c: "films", d: 15, note: "Product spec" },
+    { id: "1197791358", t: "Headphones", c: "films", d: 15, note: "Product spec" },
+    { id: "1197791356", t: "Grand Seiko", c: "films", d: 15, note: "Product spec" },
     // Web3
     { id: "1245089928", t: "Starknet", c: "web3", d: 34, note: "Web3 concept" },
     { id: "1245089922", t: "Monad", c: "web3", d: 30, note: "Web3 concept" },
@@ -80,15 +80,15 @@ window.OC = {
     { f: "lqsqd68x3jqryoj11xha_6_11zon.webp", t: "Fuel the Leap", alt: "Sports ad showing an athlete drinking against a blue sky" },
     { f: "cxocu2gdhvtfzackkeev_3_11zon.webp", t: "Through the Ring", alt: "Person in a red jacket reaching toward a perfume bottle through a metal ring" },
     { f: "mma28e8rytowtgvc5wh0_6_11zon.webp", t: "Earn It. Every Day.", alt: "Dark gym scene with a supplement tub" },
-    { f: "lylshvpv1lmeoeglyloz_5_11zon.webp", t: "Aural Headphones", alt: "Aural wireless headphones poster on a dark green background" },
+    { f: "lylshvpv1lmeoeglyloz_5_11zon.webp", t: "Aural Headphones", alt: "Aural wireless headphones product shot on a dark green background" },
     { f: "cxyvno1sevgbn66timc3_4_11zon.webp", t: "Magazine Cover", alt: "Blue magazine cover with a model in a tan blazer" },
     { f: "g5fhbzdujtu2p7gse15b_2_11zon.webp", t: "Blender Burst", alt: "Blender bursting with fruit against an orange background" },
     { f: "ywlw2f2hz0xmlrjzweiz_11_11zon.webp", t: "CRTN Creatine", alt: "Man in a red hoodie holding a CRTN creatine tub" },
     { f: "mpeaw82hci1p77l5n6no_7_11zon.webp", t: "Floating Perfume", alt: "Perfume bottle floating above a reflective surface" },
-    { f: "wfmpe9gonaklcy6en40q_8_11zon.webp", t: "Visor", alt: "Red editorial poster with a model wearing a visor" },
+    { f: "wfmpe9gonaklcy6en40q_8_11zon.webp", t: "Visor", alt: "Red editorial shot of a model wearing a visor" },
     { f: "y1rld47q3s5ipe9qjpav_10_11zon.webp", t: "Sport Shield", alt: "Tennis player on a court next to Sport Shield sunscreen" },
     { f: "oiwoucseok4wmhj45bpv_9_11zon.webp", t: "Spektra Buds", alt: "Spektra Buds wireless earbuds product ad" },
-    { f: "w6zjb8o4xhj1dbvzrsm8_7_11zon.webp", t: "Urban Athlete Chronicles", alt: "Editorial poster with a seated man" },
+    { f: "w6zjb8o4xhj1dbvzrsm8_7_11zon.webp", t: "Urban Athlete Chronicles", alt: "Editorial shot of a seated man" },
     { f: "qulvn2ldqkfceqklunu3_10_11zon.webp", t: "Citrus Bliss", alt: "Citrus Bliss juice bottle surrounded by sliced citrus" },
     { f: "wjvbdb6ih6iotjzlqln9_9_11zon.webp", t: "Vita-Glow Gummies", alt: "Man in a yellow hoodie holding Vita-Glow gummies" },
     { f: "kxtuxs3rw0owipywhd8x_4_11zon.webp", t: "Coffee Machine", alt: "Coffee machine with a plume of smoke on a wooden table" },
@@ -135,15 +135,34 @@ OC.poster = (f) => `/assets/images/${f}`;
 OC.pic = (ref) => { const [k, v] = ref.split(":"); return k === "film" ? OC.thumb(v) : OC.poster(v); };
 OC.player = (f) => `https://player.vimeo.com/video/${f.id}?${f.h ? "h=" + f.h + "&" : ""}autoplay=1&title=0&byline=0&portrait=0&badge=0&dnt=1&playsinline=1`;
 OC.time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+// Old ?cat=posters links open Product Shots; old ?cat=product links open Films.
+OC.catId = (id) => (id === "posters" ? "product-shots" : id === "product" ? "films" : id);
+// "All" shows films only; product shots live in their own tab.
+OC.inAll = (w) => w.kind === "film";
+// Homepage "All" tab: only these films, in this order. Edit the ids to change the selection.
+OC.featured = [
+  "1153960232", // Nerolac
+  "1252649560", // The Quiet Rockstar
+  "1203214003", // Sip & Bite Mango Milk
+  "1233647571", // Soft Hours
+  "1233648415", // Western Beige
+  "1252676321", // Neem Karoli Baba ki Gaatha
+  "1197791360", // Lime Sparkling Lemonade
+  "1203213923", // Family Animation
+  "1233645586", // Lionheart Plastic
+  "1245089922", // Monad
+  "1245089914", // Hyperliquid
+  "1197791358"  // Headphones
+];
 OC.film = (id) => OC.films.find((f) => f.id === id) || (id === OC.showreel.id ? OC.showreel : null);
-// One mixed list for the gallery: films + posters, dealt round-robin across
-// categories so "All" shows a varied mix. Reorder OC.films / OC.posters to change it.
+// One list for the gallery: films + product shots, dealt round-robin across
+// categories so "All" shows a varied mix of films (product shots only show in their own tab). Reorder OC.films / OC.posters to change it.
 OC.work = (() => {
   const items = [
     ...OC.films.map((f) => ({ ...f, kind: "film", src: OC.thumb(f.id) })),
-    ...OC.posters.map((p) => ({ ...p, kind: "poster", c: "posters", note: "Poster", src: OC.poster(p.f) }))
+    ...OC.posters.map((p) => ({ ...p, kind: "poster", c: "product-shots", note: "Product shot", src: OC.poster(p.f) }))
   ];
-  const order = ["commercials", "anime", "posters", "films", "product", "posters", "web3"];
+  const order = ["commercials", "anime", "films", "web3", "product-shots"];
   const pools = {}; items.forEach((w) => (pools[w.c] = pools[w.c] || []).push(w));
   const out = [];
   while (out.length < items.length) order.forEach((c) => { const w = pools[c] && pools[c].shift(); if (w) out.push(w); });

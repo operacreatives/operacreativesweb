@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .reel__bar{z-index:3;pointer-events:none}
 .reel__bar .snd{display:flex;align-items:center;gap:.5rem;padding:.45rem .8rem;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);margin-top:clamp(2.5rem,5vw,4rem)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);margin-top:clamp(2.5rem,5vw,4rem)}
 .stats div{padding:2rem 0 2.2rem;border-right:1px solid var(--line);padding-left:1.4rem}
 .stats div:first-child{padding-left:0}
 .stats div:last-child{border-right:0}
@@ -297,6 +297,7 @@ details p{color:var(--mute);padding:0 2.5rem 1.5rem 0;max-width:38rem}
   .stats{grid-template-columns:1fr 1fr}
   .stats div{padding-left:0!important;border-right:0;border-bottom:1px solid var(--line)}
   .stats div:nth-child(odd){padding-right:1rem;border-right:1px solid var(--line)}
+  .stats div:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
   .stats div:nth-child(even){padding-left:1rem!important}
   .stats div:nth-last-child(-n+2){border-bottom:0}
   .bar{flex-direction:column;align-items:flex-start}
@@ -372,7 +373,6 @@ details p{color:var(--mute);padding:0 2.5rem 1.5rem 0;max-width:38rem}
 
       <div class="stats">
         <div><strong>150M<span class="serif">+</span></strong><p>Impressions on our FIFA World Cup anime series</p></div>
-        <div><strong id="filmCount">40</strong><p>Films, spots and series in this reel</p></div>
         <div><strong>Days<span class="serif">,</span></strong><p>not weeks, to a first cut</p></div>
         <div><strong>1 <span class="serif">team</span></strong><p>Brief to final master. No handoffs.</p></div>
       </div>
@@ -385,7 +385,7 @@ details p{color:var(--mute);padding:0 2.5rem 1.5rem 0;max-width:38rem}
       <div class="sec-head">
         <div><div class="eyebrow mono"><span>(01)</span><span>Selected work</span></div>
         <h2 class="h2 rv">Work made <span class="serif">to be seen.</span></h2></div>
-        <p class="lede rv">Anime series, commercials, brand films, product spots and posters. Filter by category and click anything to watch it.</p>
+        <p class="lede rv">Anime series, commercials, brand films and product films. Filter by category and click anything to watch it.</p>
       </div>
       <div class="bar">
         <div class="cats" id="cats" role="toolbar" aria-label="Filter work"></div>
@@ -449,13 +449,13 @@ details p{color:var(--mute);padding:0 2.5rem 1.5rem 0;max-width:38rem}
     </div>
   </section>
 
-  <!-- POSTERS -->
+  <!-- PRODUCT SHOTS -->
   <section class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="eyebrow mono"><span>(05)</span><span>Statics</span></div>
-        <h2 class="h2 rv">Posters & <span class="serif">ad creatives.</span></h2></div>
-        <p class="lede rv">Posters, ad creatives and product visuals made for brands. Hover to pause, click to view full size.</p>
+        <div><div class="eyebrow mono"><span>(05)</span><span>Product shots</span></div>
+        <h2 class="h2 rv">Product <span class="serif">shots.</span></h2></div>
+        <p class="lede rv">Product shots and ad creatives made for brands. Hover to pause, click to view full size.</p>
       </div>
     </div>
     <div class="wall" id="wall"></div>
@@ -529,7 +529,6 @@ $$(".js-ig").forEach(a=>{a.href=OC.instagram.href;a.textContent="Instagram "+OC.
 $$(".js-deck").forEach(a=>a.href=OC.deck);
 $("#owned").innerHTML=OC.owned.map(o=>`<li><a class="ulink" href="${o.href}" target="_blank" rel="noopener">${o.label} ${o.handle} ↗</a></li>`).join("");
 $("#yr").textContent=new Date().getFullYear();
-$("#filmCount").textContent=OC.films.length;
 
 
 // hero word stagger
@@ -545,7 +544,7 @@ $$("#mnav a").forEach(a=>a.addEventListener("click",()=>{mnav.classList.remove("
 
 // ---------- WORK ----------
 const ALL=OC.work, LIMIT=14;
-let cat=new URLSearchParams(location.search).get("cat")||"all", showAll=false, view="grid", current=[];
+let cat=OC.catId(new URLSearchParams(location.search).get("cat")||"all"), showAll=false, view="grid", current=[];
 if(!OC.cats.some(c=>c.id===cat))cat="all";
 const grid=$("#grid"), list=$("#list");
 const meta=w=>w.kind==="film"?`${w.note} · ${OC.time(w.d)}`:w.note;
@@ -566,19 +565,21 @@ ALL.forEach((w,i)=>{
 
 const catsEl=$("#cats");
 OC.cats.forEach(c=>{
-  const n=c.id==="all"?ALL.length:ALL.filter(w=>w.c===c.id).length;
-  const b=document.createElement("button"); b.dataset.c=c.id; b.innerHTML=`${c.label}<sup>${n}</sup>`;
+  const b=document.createElement("button"); b.dataset.c=c.id; b.textContent=c.label;
   b.onclick=()=>{cat=c.id;showAll=false;render(true)};
   catsEl.appendChild(b);
 });
 function render(push){
   $$("#cats button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
-  current=ALL.map((w,i)=>i).filter(i=>cat==="all"||ALL[i].c===cat);
+  current=cat==="all"?OC.featured.map(id=>ALL.findIndex(w=>w.id===id)).filter(i=>i>=0):ALL.map((w,i)=>i).filter(i=>ALL[i].c===cat);
+  // put the shown items first, in the order of current (the "All" selection has its own order)
+  const rank=new Map(current.map((i,k)=>[i,k])), key=el=>rank.has(+el.dataset.i)?rank.get(+el.dataset.i):1e4+(+el.dataset.i);
+  [grid,list].forEach(box=>[...box.children].sort((a,b)=>key(a)-key(b)).forEach(el=>box.appendChild(el)));
   const vis=new Set(showAll||view==="list"?current:current.slice(0,LIMIT));
   $$("#grid .card").forEach(el=>{const on=vis.has(+el.dataset.i);el.classList.toggle("out",!on);if(on&&!el.classList.contains("in"))cardObs.observe(el)});
   let k=0; $$("#list .row").forEach(el=>{const on=current.includes(+el.dataset.i);el.style.display=on?"":"none";if(on)el.firstChild.textContent=pad(++k)});
   $("#more").style.display=(!showAll&&view==="grid"&&current.length>LIMIT)?"":"none";
-  $("#more").innerHTML=`Show all ${current.length} <span class="arr">↓</span>`;
+  $("#more").innerHTML=`Show all work <span class="arr">↓</span>`;
   if(push){const u=new URL(location);cat==="all"?u.searchParams.delete("cat"):u.searchParams.set("cat",cat);history.replaceState(null,"",u)}
 }
 $("#more").onclick=()=>{showAll=true;render()};
@@ -618,7 +619,7 @@ setSvc(0);
 // ---------- PROCESS ----------
 $("#steps").innerHTML=OC.process.map((p,i)=>`<div class="step rv"><div class="mono"><b>${pad(i+1)}</b><span>${p.tag}</span></div><h3>${p.t}</h3><p>${p.x}</p></div>`).join("");
 
-// ---------- POSTER WALL ----------
+// ---------- PRODUCT SHOTS WALL ----------
 const posterIdx=ALL.map((w,i)=>[w,i]).filter(([w])=>w.kind==="poster");
 const half=Math.ceil(posterIdx.length/2);
 const rowHTML=arr=>{const h=arr.map(([w,i])=>`<button data-i="${i}" data-cursor="View"><img loading="lazy" src="${w.src}" alt="${w.alt}"></button>`).join("");return h+h};
