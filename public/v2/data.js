@@ -1,4 +1,4 @@
-/* Opera Creatives: content shared by the homepage (/) and the portfolio (/portfolio).
+/* Opera Creatives (v2): content shared by the homepage (/) and the portfolio (/portfolio).
    Edit titles, categories or links here; all pages update.
    Films: Vimeo id (+ private hash where needed). Thumbnails are real Vimeo stills saved in public/v2/films/ (product shots: public/assets/images/). */
 window.OC = {
