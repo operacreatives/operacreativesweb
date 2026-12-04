@@ -18,7 +18,6 @@ window.OC = {
     { id: "commercials", label: "Commercials" },
     { id: "anime", label: "Animation" },
     { id: "films", label: "Films" },
-    { id: "product", label: "Product Films" },
     { id: "web3", label: "Web3" },
     { id: "product-shots", label: "Product Shots" }
   ],
@@ -49,10 +48,10 @@ window.OC = {
     { id: "1152930117", t: "Food Motion Infographic", c: "commercials", d: 49, note: "Motion", wide: true },
     { id: "1197465090", t: "Souled Store", c: "commercials", d: 14, note: "Spec ad · 9:16", tall: true },
     // Product
-    { id: "1197791359", t: "Chanel N°5", c: "product", d: 15, note: "Product spec" },
-    { id: "1197791360", t: "Lime Sparkling Lemonade", c: "product", d: 15, note: "Product spec" },
-    { id: "1197791358", t: "Headphones", c: "product", d: 15, note: "Product spec" },
-    { id: "1197791356", t: "Grand Seiko", c: "product", d: 15, note: "Product spec" },
+    { id: "1197791359", t: "Chanel N°5", c: "films", d: 15, note: "Product spec" },
+    { id: "1197791360", t: "Lime Sparkling Lemonade", c: "films", d: 15, note: "Product spec" },
+    { id: "1197791358", t: "Headphones", c: "films", d: 15, note: "Product spec" },
+    { id: "1197791356", t: "Grand Seiko", c: "films", d: 15, note: "Product spec" },
     // Web3
     { id: "1245089928", t: "Starknet", c: "web3", d: 34, note: "Web3 concept" },
     { id: "1245089922", t: "Monad", c: "web3", d: 30, note: "Web3 concept" },
@@ -136,8 +135,8 @@ OC.poster = (f) => `/assets/images/${f}`;
 OC.pic = (ref) => { const [k, v] = ref.split(":"); return k === "film" ? OC.thumb(v) : OC.poster(v); };
 OC.player = (f) => `https://player.vimeo.com/video/${f.id}?${f.h ? "h=" + f.h + "&" : ""}autoplay=1&title=0&byline=0&portrait=0&badge=0&dnt=1&playsinline=1`;
 OC.time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-// Old ?cat=posters links open the Product Shots tab.
-OC.catId = (id) => (id === "posters" ? "product-shots" : id);
+// Old ?cat=posters links open Product Shots; old ?cat=product links open Films.
+OC.catId = (id) => (id === "posters" ? "product-shots" : id === "product" ? "films" : id);
 // "All" shows films only; product shots live in their own tab.
 OC.inAll = (w) => w.kind === "film";
 // Homepage "All" tab: only these films, in this order. Edit the ids to change the selection.
@@ -163,7 +162,7 @@ OC.work = (() => {
     ...OC.films.map((f) => ({ ...f, kind: "film", src: OC.thumb(f.id) })),
     ...OC.posters.map((p) => ({ ...p, kind: "poster", c: "product-shots", note: "Product shot", src: OC.poster(p.f) }))
   ];
-  const order = ["commercials", "anime", "films", "product", "web3", "product-shots"];
+  const order = ["commercials", "anime", "films", "web3", "product-shots"];
   const pools = {}; items.forEach((w) => (pools[w.c] = pools[w.c] || []).push(w));
   const out = [];
   while (out.length < items.length) order.forEach((c) => { const w = pools[c] && pools[c].shift(); if (w) out.push(w); });
