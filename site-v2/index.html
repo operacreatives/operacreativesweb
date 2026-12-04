@@ -385,7 +385,7 @@ details p{color:var(--mute);padding:0 2.5rem 1.5rem 0;max-width:38rem}
       <div class="sec-head">
         <div><div class="eyebrow mono"><span>(01)</span><span>Selected work</span></div>
         <h2 class="h2 rv">Work made <span class="serif">to be seen.</span></h2></div>
-        <p class="lede rv">Anime series, commercials, brand films, product spots and posters. Filter by category and click anything to watch it.</p>
+        <p class="lede rv">Anime series, commercials, brand films and product films. Filter by category and click anything to watch it.</p>
       </div>
       <div class="bar">
         <div class="cats" id="cats" role="toolbar" aria-label="Filter work"></div>
@@ -449,13 +449,13 @@ details p{color:var(--mute);padding:0 2.5rem 1.5rem 0;max-width:38rem}
     </div>
   </section>
 
-  <!-- POSTERS -->
+  <!-- PRODUCT SHOTS -->
   <section class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="eyebrow mono"><span>(05)</span><span>Statics</span></div>
-        <h2 class="h2 rv">Posters & <span class="serif">ad creatives.</span></h2></div>
-        <p class="lede rv">Posters, ad creatives and product visuals made for brands. Hover to pause, click to view full size.</p>
+        <div><div class="eyebrow mono"><span>(05)</span><span>Product shots</span></div>
+        <h2 class="h2 rv">Product <span class="serif">shots.</span></h2></div>
+        <p class="lede rv">Product shots and ad creatives made for brands. Hover to pause, click to view full size.</p>
       </div>
     </div>
     <div class="wall" id="wall"></div>
@@ -545,7 +545,7 @@ $$("#mnav a").forEach(a=>a.addEventListener("click",()=>{mnav.classList.remove("
 
 // ---------- WORK ----------
 const ALL=OC.work, LIMIT=14;
-let cat=new URLSearchParams(location.search).get("cat")||"all", showAll=false, view="grid", current=[];
+let cat=OC.catId(new URLSearchParams(location.search).get("cat")||"all"), showAll=false, view="grid", current=[];
 if(!OC.cats.some(c=>c.id===cat))cat="all";
 const grid=$("#grid"), list=$("#list");
 const meta=w=>w.kind==="film"?`${w.note} · ${OC.time(w.d)}`:w.note;
@@ -566,14 +566,14 @@ ALL.forEach((w,i)=>{
 
 const catsEl=$("#cats");
 OC.cats.forEach(c=>{
-  const n=c.id==="all"?ALL.length:ALL.filter(w=>w.c===c.id).length;
+  const n=c.id==="all"?ALL.filter(OC.inAll).length:ALL.filter(w=>w.c===c.id).length;
   const b=document.createElement("button"); b.dataset.c=c.id; b.innerHTML=`${c.label}<sup>${n}</sup>`;
   b.onclick=()=>{cat=c.id;showAll=false;render(true)};
   catsEl.appendChild(b);
 });
 function render(push){
   $$("#cats button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
-  current=ALL.map((w,i)=>i).filter(i=>cat==="all"||ALL[i].c===cat);
+  current=ALL.map((w,i)=>i).filter(i=>cat==="all"?OC.inAll(ALL[i]):ALL[i].c===cat);
   const vis=new Set(showAll||view==="list"?current:current.slice(0,LIMIT));
   $$("#grid .card").forEach(el=>{const on=vis.has(+el.dataset.i);el.classList.toggle("out",!on);if(on&&!el.classList.contains("in"))cardObs.observe(el)});
   let k=0; $$("#list .row").forEach(el=>{const on=current.includes(+el.dataset.i);el.style.display=on?"":"none";if(on)el.firstChild.textContent=pad(++k)});
@@ -618,7 +618,7 @@ setSvc(0);
 // ---------- PROCESS ----------
 $("#steps").innerHTML=OC.process.map((p,i)=>`<div class="step rv"><div class="mono"><b>${pad(i+1)}</b><span>${p.tag}</span></div><h3>${p.t}</h3><p>${p.x}</p></div>`).join("");
 
-// ---------- POSTER WALL ----------
+// ---------- PRODUCT SHOTS WALL ----------
 const posterIdx=ALL.map((w,i)=>[w,i]).filter(([w])=>w.kind==="poster");
 const half=Math.ceil(posterIdx.length/2);
 const rowHTML=arr=>{const h=arr.map(([w,i])=>`<button data-i="${i}" data-cursor="View"><img loading="lazy" src="${w.src}" alt="${w.alt}"></button>`).join("");return h+h};

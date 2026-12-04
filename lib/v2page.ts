@@ -78,7 +78,7 @@ export const HOME_SEO: PageSeo = {
 
 export const PORTFOLIO_TITLE = `Portfolio | ${SITE_NAME}`;
 export const PORTFOLIO_DESCRIPTION =
-  "The full Opera Creatives portfolio: commercials, FIFA World Cup anime series, brand films, product films, Web3 concepts and posters.";
+  "The full Opera Creatives portfolio: commercials, FIFA World Cup anime series, brand films, product films, Web3 concepts and product shots.";
 
 export function portfolioJsonLd() {
   const url = `${SITE_URL}/portfolio`;
@@ -119,6 +119,6 @@ export const PORTFOLIO_SEO: PageSeo = {
   path: "/portfolio",
   title: PORTFOLIO_TITLE,
   description: PORTFOLIO_DESCRIPTION,
-  ogDescription: "Commercials, anime series, brand films, product films and posters by Opera Creatives. Tap any frame to play.",
+  ogDescription: "Commercials, anime series, brand films, product films and product shots by Opera Creatives. Tap any frame to play.",
   jsonLd: portfolioJsonLd(),
 };
