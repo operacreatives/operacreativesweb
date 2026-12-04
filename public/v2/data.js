@@ -25,7 +25,8 @@ window.OC = {
 
   films: [
     // Films & concepts
-    { id: "1252649560", t: "The Quiet Rockstar", c: "films", d: 96, note: "Animated short" },
+    { id: "1252676321", t: "Neem Karoli Baba ki Gaatha", c: "films", d: 90, note: "Series teaser" },
+    { id: "1252649560", t: "The Quiet Rockstar", c: "films", d: 96, note: "ElevenLabs competition winner" },
     { id: "1233647571", t: "Soft Hours", c: "films", d: 58, note: "Brand film" },
     { id: "1233803601", t: "Auto Bags", c: "films", d: 62, note: "Brand film", wide: true },
     { id: "1234104627", t: "Interior Walkthrough", c: "films", d: 45, note: "3D spot" },
@@ -146,7 +147,7 @@ OC.featured = [
   "1203214003", // Sip & Bite Mango Milk
   "1233647571", // Soft Hours
   "1197791360", // Lime Sparkling Lemonade
-  "1233803601", // Auto Bags
+  "1252676321", // Neem Karoli Baba ki Gaatha
   "1233648415", // Western Beige
   "1203213923", // Family Animation
   "1233645586", // Lionheart Plastic
