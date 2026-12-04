@@ -25,6 +25,7 @@ window.OC = {
 
   films: [
     // Films & concepts
+    { id: "1252649560", t: "The Quiet Rockstar", c: "films", d: 96, note: "Animated short" },
     { id: "1233647571", t: "Soft Hours", c: "films", d: 58, note: "Brand film" },
     { id: "1233803601", t: "Auto Bags", c: "films", d: 62, note: "Brand film", wide: true },
     { id: "1234104627", t: "Interior Walkthrough", c: "films", d: 45, note: "3D spot" },
