@@ -139,6 +139,20 @@ OC.time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 OC.catId = (id) => (id === "posters" ? "product-shots" : id);
 // "All" shows films only; product shots live in their own tab.
 OC.inAll = (w) => w.kind === "film";
+// Homepage "All" tab: only these films, in this order. Edit the ids to change the selection.
+OC.featured = [
+  "1153960232", // Nerolac
+  "1252649560", // The Quiet Rockstar
+  "1203214003", // Sip & Bite Mango Milk
+  "1233647571", // Soft Hours
+  "1197791360", // Lime Sparkling Lemonade
+  "1233803601", // Auto Bags
+  "1233648415", // Western Beige
+  "1203213923", // Family Animation
+  "1233645586", // Lionheart Plastic
+  "1245089922", // Monad
+  "1197791358"  // Headphones
+];
 OC.film = (id) => OC.films.find((f) => f.id === id) || (id === OC.showreel.id ? OC.showreel : null);
 // One list for the gallery: films + product shots, dealt round-robin across
 // categories so "All" shows a varied mix of films (product shots only show in their own tab). Reorder OC.films / OC.posters to change it.

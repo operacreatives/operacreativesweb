@@ -571,7 +571,10 @@ OC.cats.forEach(c=>{
 });
 function render(push){
   $$("#cats button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
-  current=ALL.map((w,i)=>i).filter(i=>cat==="all"?OC.inAll(ALL[i]):ALL[i].c===cat);
+  current=cat==="all"?OC.featured.map(id=>ALL.findIndex(w=>w.id===id)).filter(i=>i>=0):ALL.map((w,i)=>i).filter(i=>ALL[i].c===cat);
+  // put the shown items first, in the order of current (the "All" selection has its own order)
+  const rank=new Map(current.map((i,k)=>[i,k])), key=el=>rank.has(+el.dataset.i)?rank.get(+el.dataset.i):1e4+(+el.dataset.i);
+  [grid,list].forEach(box=>[...box.children].sort((a,b)=>key(a)-key(b)).forEach(el=>box.appendChild(el)));
   const vis=new Set(showAll||view==="list"?current:current.slice(0,LIMIT));
   $$("#grid .card").forEach(el=>{const on=vis.has(+el.dataset.i);el.classList.toggle("out",!on);if(on&&!el.classList.contains("in"))cardObs.observe(el)});
   let k=0; $$("#list .row").forEach(el=>{const on=current.includes(+el.dataset.i);el.style.display=on?"":"none";if(on)el.firstChild.textContent=pad(++k)});
