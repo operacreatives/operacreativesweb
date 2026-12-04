@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .reel__bar{z-index:3;pointer-events:none}
 .reel__bar .snd{display:flex;align-items:center;gap:.5rem;padding:.45rem .8rem;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);margin-top:clamp(2.5rem,5vw,4rem)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);margin-top:clamp(2.5rem,5vw,4rem)}
 .stats div{padding:2rem 0 2.2rem;border-right:1px solid var(--line);padding-left:1.4rem}
 .stats div:first-child{padding-left:0}
 .stats div:last-child{border-right:0}
@@ -297,6 +297,7 @@ details p{color:var(--mute);padding:0 2.5rem 1.5rem 0;max-width:38rem}
   .stats{grid-template-columns:1fr 1fr}
   .stats div{padding-left:0!important;border-right:0;border-bottom:1px solid var(--line)}
   .stats div:nth-child(odd){padding-right:1rem;border-right:1px solid var(--line)}
+  .stats div:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
   .stats div:nth-child(even){padding-left:1rem!important}
   .stats div:nth-last-child(-n+2){border-bottom:0}
   .bar{flex-direction:column;align-items:flex-start}
@@ -372,7 +373,6 @@ details p{color:var(--mute);padding:0 2.5rem 1.5rem 0;max-width:38rem}
 
       <div class="stats">
         <div><strong>150M<span class="serif">+</span></strong><p>Impressions on our FIFA World Cup anime series</p></div>
-        <div><strong id="filmCount">40</strong><p>Films, spots and series in this reel</p></div>
         <div><strong>Days<span class="serif">,</span></strong><p>not weeks, to a first cut</p></div>
         <div><strong>1 <span class="serif">team</span></strong><p>Brief to final master. No handoffs.</p></div>
       </div>
@@ -529,7 +529,6 @@ $$(".js-ig").forEach(a=>{a.href=OC.instagram.href;a.textContent="Instagram "+OC.
 $$(".js-deck").forEach(a=>a.href=OC.deck);
 $("#owned").innerHTML=OC.owned.map(o=>`<li><a class="ulink" href="${o.href}" target="_blank" rel="noopener">${o.label} ${o.handle} ↗</a></li>`).join("");
 $("#yr").textContent=new Date().getFullYear();
-$("#filmCount").textContent=OC.films.length;
 
 
 // hero word stagger
@@ -566,8 +565,7 @@ ALL.forEach((w,i)=>{
 
 const catsEl=$("#cats");
 OC.cats.forEach(c=>{
-  const n=c.id==="all"?ALL.filter(OC.inAll).length:ALL.filter(w=>w.c===c.id).length;
-  const b=document.createElement("button"); b.dataset.c=c.id; b.innerHTML=`${c.label}<sup>${n}</sup>`;
+  const b=document.createElement("button"); b.dataset.c=c.id; b.textContent=c.label;
   b.onclick=()=>{cat=c.id;showAll=false;render(true)};
   catsEl.appendChild(b);
 });
@@ -578,7 +576,7 @@ function render(push){
   $$("#grid .card").forEach(el=>{const on=vis.has(+el.dataset.i);el.classList.toggle("out",!on);if(on&&!el.classList.contains("in"))cardObs.observe(el)});
   let k=0; $$("#list .row").forEach(el=>{const on=current.includes(+el.dataset.i);el.style.display=on?"":"none";if(on)el.firstChild.textContent=pad(++k)});
   $("#more").style.display=(!showAll&&view==="grid"&&current.length>LIMIT)?"":"none";
-  $("#more").innerHTML=`Show all ${current.length} <span class="arr">↓</span>`;
+  $("#more").innerHTML=`Show all work <span class="arr">↓</span>`;
   if(push){const u=new URL(location);cat==="all"?u.searchParams.delete("cat"):u.searchParams.set("cat",cat);history.replaceState(null,"",u)}
 }
 $("#more").onclick=()=>{showAll=true;render()};

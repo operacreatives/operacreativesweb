@@ -341,7 +341,7 @@ SECTIONS.forEach((s,si)=>{
 // category tabs at the top: each one is its own shareable link (?cat=...)
 const tabs=$("#tabs");
 const FILTERS=[{id:"all",label:"All",n:items.filter(OC.inAll).length},...SECTIONS.map(s=>({id:s.c,label:label(s.c),n:byCat(s.c).length}))];
-tabs.innerHTML=`<span class="mono lbl">Browse</span>`+FILTERS.map(f=>`<a href="${f.id==="all"?"/portfolio":"/portfolio?cat="+f.id}" data-f="${f.id}">${f.label}<sup>${f.n}</sup></a>`).join("");
+tabs.innerHTML=`<span class="mono lbl">Browse</span>`+FILTERS.map(f=>`<a href="${f.id==="all"?"/portfolio":"/portfolio?cat="+f.id}" data-f="${f.id}">${f.label}</a>`).join("");
 const WORD={all:"work",commercials:"commercials",anime:"anime",films:"films",product:"product",web3:"Web3","product-shots":"shots"};
 let cat="all";
 function setCat(id,{scroll=true,push=true}={}){
